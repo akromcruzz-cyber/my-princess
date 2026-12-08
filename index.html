@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semangat Cantik 🤍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe6eb 0%, #fff5f7 50%, #fde2e4 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #4a3538;
+    }
+
+    /* Layar Pembuka agar Musik Bisa Jalan di HP */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ffd6e0 0%, #fff0f3 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.5s ease;
+    }
+
+    .overlay h2 {
+      color: #c94a64;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .overlay p {
+      color: #7a5c61;
+      font-size: 14px;
+      margin-bottom: 22px;
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, #e0637c, #c94a64);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(201, 74, 100, 0.3);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      max-width: 420px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 15px 35px rgba(214, 104, 122, 0.16);
+      text-align: center;
+      border: 1px solid #ffd6de;
+    }
+
+    .music-bar {
+      background: #fff0f3;
+      border: 1px solid #f7cad3;
+      border-radius: 50px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #b53d56;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .emoji-top {
+      font-size: 48px;
+      margin-bottom: 8px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-size: 21px;
+      color: #c94a64;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: #7a5c61;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .message-box {
+      background: #fff0f3;
+      border-left: 4px solid #e0637c;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #593a40;
+      margin-bottom: 18px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      border: none;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e0637c, #c94a64);
+      color: white;
+      box-shadow: 0 6px 15px rgba(201, 74, 100, 0.25);
+    }
+
+    .btn-secondary {
+      background: #ffe5ec;
+      color: #b53d56;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      box-shadow: 0 6px 15px rgba(37, 211, 102, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .vouchers {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #f3b8c4;
+    }
+
+    .vouchers p {
+      font-size: 12.5px;
+      color: #7a5c61;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .voucher-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .voucher-item {
+      background: #fff8f9;
+      border: 1px solid #f7cad3;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: #a8384f;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .voucher-item:hover {
+      background: #ffe5ec;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: #9e7b80;
+    }
+
+    /* Menyembunyikan iframe YouTube agar tampil rapi sebagai lagu latar */
+    #yt-player {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Layar Awal untuk Memicu Lagu Latar -->
+  <div class="overlay" id="overlay">
+    <div style="font-size: 54px; margin-bottom: 12px;">💌</div>
+    <h2>Ada Pesan Kecil Buat Kamu</h2>
+    <p>Pastikan volume HP kamu nyala ya, terus pencet tombol di bawah ini 🤍</p>
+    <button class="btn-open" onclick="startExperience()">Buka Pesan ✨</button>
+  </div>
+
+  <!-- Pemutar Lagu Latar (Mirrors - Justin Timberlake) -->
+  <div id="yt-player"></div>
+
+  <div class="card">
+    <div class="music-bar" id="musicStatus">🎵 Now Playing: Mirrors – Justin Timberlake</div>
+    <div class="emoji-top">🧸🍫</div>
+    <h1>Hai Cantik, Lagi Sakit Perut Ya?</h1>
+    <p class="subtitle">
+      Aku tahu hari ini rasanya pasti nggak nyaman, pegal, dan bikin gampang capek. Pelan-pelan aja ya hari ini, nggak usah dipaksain.
+    </p>
+
+    <div class="message-box" id="messageBox">
+      "Kamu hebat banget udah bertahan hari ini. Istirahat yang cukup, minum air hangat, dan jangan lupa makan ya 🤍"
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-primary" onclick="nextMessage()">💌 Buka Pesan Semangat Lainnya</button>
+      <button class="btn-secondary" onclick="sendHug()">🫂 Kirim Peluk Virtual (+1000 Nyaman)</button>
+      <button class="btn-wa" onclick="chatWA('Hai sayang, aku udah buka pesan dari kamu 🤍')">💬 Langsung Chat Aku di WhatsApp</button>
+    </div>
+
+    <div class="vouchers">
+      <p>🎁 Klik Voucher Manja (Langsung Terkirim ke WA Aku):</p>
+      <div class="voucher-grid">
+        <div class="voucher-item" onclick="claimVoucher('Cokelat / Es Krim Favorit 🍫')">🍫 Cokelat / Jajan</div>
+        <div class="voucher-item" onclick="claimVoucher('Minuman Hangat / Boba 🧋')">🧋 Minuman Enak</div>
+        <div class="voucher-item" onclick="claimVoucher('Ditemenin Ngobrol / Dengerin Cerita 🎧')">🎧 Teman Cerita</div>
+        <div class="voucher-item" onclick="claimVoucher('Mode Manja & Bebas Badmood 🤍')">🤍 Mode Manja On</div>
+      </div>
+    </div>
+
+    <div class="footer-note">Dibuat khusus buat kamu yang paling kuat ✨</div>
+  </div>
+
+  <script>
+    // ==========================================
+    // GANTI NOMOR WHATSAPP KAMU DI BAWAH INI
+    // Gunakan format 628xxx (tanpa + atau spasi)
+    // ==========================================
+    const nomorWA = "62987333232";
+
+    const messages = [
+      "Kalau perutnya masih nyeri, kompres pakai air hangat ya. Kalau butuh apa-apa langsung pencet tombol WA di bawah 🤍",
+      "Hari ini kamu boleh banget rebahan lebih lama. Nggak apa-apa kalau mood-nya lagi naik turun, aku ngerti kok.",
+      "Jangan lupa minum air putih yang banyak dan kurangi es dulu ya biar perutnya nggak makin kram.",
+      "Kamu tetap cantik dan keren bahkan pas lagi lemes kayak gini. Semangat ya sayang! ✨",
+      "Kalau lagi pengen marah atau pengen cerita apa pun, langsung chat aku aja. Aku siap dengerin."
+    ];
+
+    let index = 0;
+    let player;
+
+    // Load YouTube IFrame API untuk lagu latar "Mirrors - Justin Timberlake"
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('yt-player', {
+        height: '1',
+        width: '1',
+        videoId: 'uuZE_IRwLNI', // Official Audio/Video Mirrors - Justin Timberlake
+        playerVars: {
+          'autoplay': 0,
+          'loop': 1,
+          'playlist': 'uuZE_IRwLNI'
+        }
+      });
+    }
+
+    function startExperience() {
+      const overlay = document.getElementById("overlay");
+      overlay.style.opacity = "0";
+      setTimeout(() => {
+        overlay.style.display = "none";
+      }, 500);
+
+      if (player && typeof player.playVideo === "function") {
+        player.playVideo();
+      }
+    }
+
+    function nextMessage() {
+      index = (index + 1) % messages.length;
+      const box = document.getElementById("messageBox");
+      box.style.opacity = 0;
+      setTimeout(() => {
+        box.innerText = `"${messages[index]}"`;
+        box.style.opacity = 1;
+      }, 150);
+    }
+
+    function sendHug() {
+      const box = document.getElementById("messageBox");
+      box.innerHTML = "🫂✨ <b>Peluk hangat terkirim!</b><br>Semoga nyeri perutnya cepat reda dan hati kamu jadi lebih tenang ya 🤍";
+    }
+
+    function chatWA(pesan) {
+      const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, "_blank");
+    }
+
+    function claimVoucher(item) {
+      const box = document.getElementById("messageBox");
+      box.innerHTML = `✅ <b>Voucher Dipilih:</b><br>${item}<br><small>Mengalihkan ke WhatsApp...</small>`;
+      const pesanWA = `Sayang, aku mau klaim voucher manja hari ini: *${item}* 🤍🥺`;
+      setTimeout(() => {
+        chatWA(pesanWA);
+      }, 800);
+    }
+  </script>
+
+</body>
+</html>
